@@ -7,80 +7,105 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
     <aside class="sidebar">
         <h2>barber<span>CEN</span></h2>
-
-        <nav>
-            <a href="#" class="active">Clientes</a>
-            <a href="#">Barberos</a>
-            <a href="#">Servicios</a>
-            <a href="#">Turnos</a>
+        <nav aria-label="Secciones">
+            <a href="#clientes" class="active" data-seccion="clientes">Clientes</a>
+            <a href="#barberos" data-seccion="barberos">Barberos</a>
+            <a href="#servicios" data-seccion="servicios">Servicios</a>
+            <a href="#turnos" data-seccion="turnos">Turnos</a>
         </nav>
     </aside>
 
     <main class="contenido">
-
         <header>
-            <h1>Administración de clientes</h1>
-            <p>Gestioná los clientes de tu barbería.</p>
-            <p id="estadoConexion" role="status" aria-live="polite"></p>
+            <h1 id="tituloPagina">Administración de clientes</h1>
+            <p id="descripcionPagina">Gestioná los clientes de tu barbería.</p>
+            <p id="estadoConexion" role="status" aria-live="polite">Conectando con Supabase...</p>
         </header>
 
-        <section class="formulario">
-            <h2 id="titulo-formulario">Registrar cliente</h2>
-
-            <form id="formCliente">
-
-                <input type="hidden" id="id_cliente">
-
-                <div class="campos">
-                    <div>
-                        <label for="nombre">Nombre</label>
-                        <input type="text" id="nombre" placeholder="Nombre" required maxlength="50">
+        <section class="vista activa" id="vista-clientes">
+            <section class="formulario">
+                <h2 id="titulo-cliente">Registrar cliente</h2>
+                <form id="formCliente">
+                    <input type="hidden" id="id_cliente">
+                    <div class="campos">
+                        <div><label for="nombre">Nombre</label><input id="nombre" type="text" required maxlength="50" placeholder="Nombre"></div>
+                        <div><label for="apellido">Apellido</label><input id="apellido" type="text" required maxlength="50" placeholder="Apellido"></div>
+                        <div><label for="telefono">Teléfono</label><input id="telefono" type="tel" maxlength="25" placeholder="Teléfono"></div>
+                        <div><label for="email">Email</label><input id="email" type="email" maxlength="100" placeholder="Correo electrónico"></div>
                     </div>
-
-                    <div>
-                        <label for="apellido">Apellido</label>
-                        <input type="text" id="apellido" placeholder="Apellido" required maxlength="50">
-                    </div>
-
-                    <div>
-                        <label for="telefono">Teléfono</label>
-                        <input type="tel" id="telefono" placeholder="Teléfono" maxlength="25">
-                    </div>
-
-                    <div>
-                        <label for="email">Email</label>
-                        <input type="email" id="email" placeholder="Correo electrónico" maxlength="100">
-                    </div>
-                </div>
-
-                <button type="submit" id="btnGuardar">Guardar cliente</button>
-                <button type="button" id="btnCancelar" hidden>Cancelar edición</button>
-
-            </form>
+                    <button type="submit" id="guardar-cliente">Guardar cliente</button>
+                    <button type="button" class="secundario" data-cancelar="cliente" hidden>Cancelar</button>
+                </form>
+            </section>
+            <section class="tabla">
+                <h2>Clientes registrados</h2>
+                <div class="tabla-scroll"><table><thead><tr><th>ID</th><th>Nombre</th><th>Apellido</th><th>Teléfono</th><th>Email</th><th>Acciones</th></tr></thead><tbody id="listaClientes"></tbody></table></div>
+            </section>
         </section>
 
-        <section class="tabla">
-            <h2>Clientes registrados</h2>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Apellido</th>
-                        <th>Teléfono</th>
-                        <th>Email</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-
-                <tbody id="listaClientes"></tbody>
-            </table>
+        <section class="vista" id="vista-barberos" hidden>
+            <section class="formulario">
+                <h2 id="titulo-barbero">Registrar barbero</h2>
+                <form id="formBarbero">
+                    <input type="hidden" id="id_barbero">
+                    <div class="campos">
+                        <div><label for="nombre_barbero">Nombre</label><input id="nombre_barbero" required maxlength="50" placeholder="Nombre"></div>
+                        <div><label for="apellido_barbero">Apellido</label><input id="apellido_barbero" required maxlength="50" placeholder="Apellido"></div>
+                        <div><label for="telefono_barbero">Teléfono</label><input id="telefono_barbero" type="tel" maxlength="25" placeholder="Teléfono"></div>
+                    </div>
+                    <button type="submit" id="guardar-barbero">Guardar barbero</button>
+                    <button type="button" class="secundario" data-cancelar="barbero" hidden>Cancelar</button>
+                </form>
+            </section>
+            <section class="tabla">
+                <h2>Barberos registrados</h2>
+                <div class="tabla-scroll"><table><thead><tr><th>ID</th><th>Nombre</th><th>Apellido</th><th>Teléfono</th><th>Acciones</th></tr></thead><tbody id="listaBarberos"></tbody></table></div>
+            </section>
         </section>
 
+        <section class="vista" id="vista-servicios" hidden>
+            <section class="formulario">
+                <h2 id="titulo-servicio">Registrar servicio</h2>
+                <form id="formServicio">
+                    <input type="hidden" id="id_servicio">
+                    <div class="campos">
+                        <div><label for="nombre_servicio">Nombre del servicio</label><input id="nombre_servicio" required maxlength="50" placeholder="Ej. Corte simple"></div>
+                        <div><label for="precio_servicio">Precio ($)</label><input id="precio_servicio" type="number" min="0" step="0.01" required placeholder="Ej. 9000"></div>
+                    </div>
+                    <button type="submit" id="guardar-servicio">Guardar servicio</button>
+                    <button type="button" class="secundario" data-cancelar="servicio" hidden>Cancelar</button>
+                </form>
+            </section>
+            <section class="tabla">
+                <h2>Servicios registrados</h2>
+                <div class="tabla-scroll"><table><thead><tr><th>ID</th><th>Servicio</th><th>Precio</th><th>Acciones</th></tr></thead><tbody id="listaServicios"></tbody></table></div>
+            </section>
+        </section>
+
+        <section class="vista" id="vista-turnos" hidden>
+            <section class="formulario">
+                <h2 id="titulo-turno">Registrar turno</h2>
+                <form id="formTurno">
+                    <input type="hidden" id="id_turno">
+                    <div class="campos">
+                        <div><label for="turno_cliente">Cliente</label><select id="turno_cliente" required><option value="">Seleccionar cliente</option></select></div>
+                        <div><label for="turno_barbero">Barbero</label><select id="turno_barbero" required><option value="">Seleccionar barbero</option></select></div>
+                        <div><label for="turno_servicio">Servicio</label><select id="turno_servicio" required><option value="">Seleccionar servicio</option></select></div>
+                        <div><label for="turno_fecha">Fecha</label><input id="turno_fecha" type="date" required></div>
+                        <div><label for="turno_hora">Hora</label><input id="turno_hora" type="time" required></div>
+                        <div><label for="turno_estado">Estado</label><select id="turno_estado" required><option>Pendiente</option><option>Confirmado</option><option>Cancelado</option><option>Completado</option></select></div>
+                    </div>
+                    <button type="submit" id="guardar-turno">Guardar turno</button>
+                    <button type="button" class="secundario" data-cancelar="turno" hidden>Cancelar</button>
+                </form>
+            </section>
+            <section class="tabla">
+                <h2>Turnos registrados</h2>
+                <div class="tabla-scroll"><table><thead><tr><th>ID</th><th>Cliente</th><th>Barbero</th><th>Servicio</th><th>Fecha</th><th>Hora</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="listaTurnos"></tbody></table></div>
+            </section>
+        </section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
