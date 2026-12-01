@@ -1,32 +1,23 @@
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
     font-family: Arial, sans-serif;
     background: #101714;
     color: white;
     display: flex;
+    min-height: 100vh;
 }
 
 .sidebar {
     width: 220px;
-    height: 100vh;
+    min-height: 100vh;
     background: #18251f;
     padding: 25px 15px;
+    flex-shrink: 0;
 }
 
-.sidebar h2 {
-    margin-bottom: 40px;
-    text-align: center;
-}
-
-.sidebar span {
-    color: #48b77a;
-}
+.sidebar h2 { margin-bottom: 40px; text-align: center; }
+.sidebar span { color: #48b77a; }
 
 nav a {
     display: block;
@@ -36,53 +27,30 @@ nav a {
     margin-bottom: 8px;
     border-radius: 6px;
 }
+nav a:hover, nav .active { background: #294c3a; color: white; }
 
-nav a:hover,
-nav .active {
-    background: #294c3a;
-    color: white;
-}
+.contenido { flex: 1; min-width: 0; padding: 35px; }
+header { margin-bottom: 30px; }
+header p { color: #aaa; margin-top: 8px; }
+#estadoConexion { overflow-wrap: anywhere; }
 
-.contenido {
-    flex: 1;
-    padding: 35px;
-}
-
-header {
-    margin-bottom: 30px;
-}
-
-header p {
-    color: #aaa;
-    margin-top: 8px;
-}
-
-.formulario,
-.tabla {
+.formulario, .tabla {
     background: #18251f;
     padding: 25px;
     border-radius: 10px;
     margin-bottom: 25px;
 }
-
-h2 {
-    margin-bottom: 20px;
-}
+h2 { margin-bottom: 20px; }
 
 .campos {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
     margin-bottom: 20px;
 }
+label { display: block; margin-bottom: 8px; color: #ccc; }
 
-label {
-    display: block;
-    margin-bottom: 8px;
-    color: #ccc;
-}
-
-input {
+input, select {
     width: 100%;
     padding: 12px;
     border: 1px solid #405348;
@@ -90,6 +58,7 @@ input {
     background: #101714;
     color: white;
 }
+select option { background: #18251f; }
 
 button {
     padding: 12px 20px;
@@ -98,57 +67,29 @@ button {
     background: #319b61;
     color: white;
     cursor: pointer;
+    margin: 3px 3px 3px 0;
 }
+button:hover { background: #267b4c; }
+button:disabled { opacity: .6; cursor: wait; }
+button.secundario { background: #52645a; }
+button.secundario:hover { background: #405047; }
 
-button:hover {
-    background: #267b4c;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-th, td {
-    padding: 14px;
-    text-align: left;
-    border-bottom: 1px solid #35443b;
-}
-
-th {
-    color: #48b77a;
-}
-
-.accion {
-    margin-right: 5px;
-    padding: 8px 12px;
-}
-
-.eliminar {
-    background: #a83d3d;
-}
+.tabla-scroll { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 620px; }
+th, td { padding: 14px; text-align: left; border-bottom: 1px solid #35443b; }
+th { color: #48b77a; }
+.accion { margin-right: 5px; padding: 8px 12px; }
+.eliminar { background: #a83d3d; }
+.eliminar:hover { background: #842e2e; }
+.vista[hidden] { display: none; }
 
 @media (max-width: 750px) {
-    body {
-        display: block;
-    }
-
-    .sidebar {
-        width: 100%;
-        height: auto;
-    }
-
-    nav {
-        display: flex;
-        flex-wrap: wrap;
-    }
-
-    .contenido {
-        padding: 18px;
-        overflow-x: auto;
-    }
-
-    .campos {
-        grid-template-columns: 1fr;
-    }
+    body { display: block; }
+    .sidebar { width: 100%; min-height: auto; }
+    .sidebar h2 { margin-bottom: 18px; }
+    nav { display: flex; flex-wrap: wrap; }
+    nav a { padding: 11px; margin-bottom: 4px; }
+    .contenido { padding: 18px; }
+    .campos { grid-template-columns: 1fr; }
+    .formulario, .tabla { padding: 18px; }
 }
